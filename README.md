@@ -4,7 +4,7 @@ Um sistema de gestão de tarefas (To-Do List) desenvolvido inteiramente com **No
 
 ---
 
-## 💡 Por que este projeto?
+## Por que este projeto?
 
 Ao construir um CRUD "do zero", somos forçados a lidar com desafios que frameworks modernos abstraem:
 - **Streams & Buffers:** Como receber grandes volumes de dados de forma eficiente através das requisições.
@@ -13,8 +13,7 @@ Ao construir um CRUD "do zero", somos forçados a lidar com desafios que framewo
 - **Roteamento:** Implementação manual de um sistema de rotas e middlewares.
 
 ---
-
-## 🛠️ Tecnologias & Conceitos Utilizados
+## Tecnologias & Conceitos Utilizados
 
 - **Node.js:** Versão 18+ (utilizando o modo `--watch`).
 - **HTTP Module (`node:http`):** Para criação do servidor.
@@ -26,7 +25,7 @@ Ao construir um CRUD "do zero", somos forçados a lidar com desafios que framewo
 
 ---
 
-## 📁 Estrutura do Projeto
+## Estrutura do Projeto
 
 ```text
 .
@@ -43,7 +42,7 @@ Ao construir um CRUD "do zero", somos forçados a lidar com desafios que framewo
 
 ---
 
-## 🚀 Como Executar
+## Como Executar
 
 1. **Clone o repositório:**
    ```bash
@@ -63,7 +62,7 @@ Ao construir um CRUD "do zero", somos forçados a lidar com desafios que framewo
 
 ---
 
-## 📌 API Endpoints
+## API Endpoints
 
 ### Tarefas (Tasks)
 
@@ -82,7 +81,7 @@ Ao construir um CRUD "do zero", somos forçados a lidar com desafios que framewo
 
 ---
 
-## 🧩 Detalhes de Implementação
+## Detalhes de Implementação
 
 ### Streams e Buffers
 No Node.js, **Streams** são coleções de dados — assim como arrays ou strings — mas que não estão disponíveis todos de uma vez no tempo. Isso permite processar grandes volumes de dados de forma eficiente.
@@ -106,4 +105,4 @@ O projeto utiliza uma abordagem de banco de dados em arquivo (`db.json`). A clas
 
 
 
-Desenvolvido por mim mesmopara fins de estudo. 🚀
+Desenvolvido por mim mesmopara fins de estudo.
