@@ -7,7 +7,6 @@ export async function Json(req, res){
         buffers.push(chunk);
     }
 
-
     try{
         req.body = JSON.parse(Buffer.concat(buffers).toString());
     }catch{

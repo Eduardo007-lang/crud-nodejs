@@ -1,5 +1,4 @@
 import fs from 'node:fs/promises'
-import { threadId } from 'node:worker_threads'
 
 const databasePath = new URL('../db.json', import.meta.url)
 
@@ -20,12 +19,27 @@ export class Database {
         fs.writeFile(databasePath, JSON.stringify(this.#database))
     }
 
-
-    select(table){
+    select(table, search) {
         let data = this.#database[table] ?? []
+
+        if (search) {
+            const filters = Object.entries(search)
+                .filter(([_, value]) => value)
+
+            if (filters.length > 0) {
+                data = data.filter(row => {
+                    return filters.every(([key, value]) => {
+                        return String(row[key] || "")
+                            .toLowerCase()
+                            .includes(String(value).toLowerCase())
+                    })
+                })
+            }
+        }
 
         return data;
     }
+
         
     insert(table, data){
         if(Array.isArray(this.#database[table])){
