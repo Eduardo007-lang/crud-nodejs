@@ -70,6 +70,8 @@ Ao construir um CRUD "do zero", somos forçados a lidar com desafios que framewo
 | :--- | :--- | :--- |
 | `GET` | `/tasks` | Lista todas as tarefas |
 | `POST` | `/tasks` | Cria uma nova tarefa |
+| `PUT` | `/tasks/:id` | Atualizar uma nova tarefa |
+| `Delete` | `/tasks/:id` | Deletar uma nova tarefa |
 
 #### Exemplo de Body (POST):
 ```json

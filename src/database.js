@@ -52,4 +52,29 @@ export class Database {
 
         return data;
     }
+
+    update(table, id, data){
+        const rowIndex = this.#database[table]?.findIndex(row => row.id === id)
+
+        //Verificando se o id existe
+        if(rowIndex > -1){
+            //Criando um novo objeto só com os dados de paramentros
+            const row = this.#database[table][rowIndex]
+            //Atualizando os dados do objeto com os novos dados
+            this.#database[table][rowIndex] = { ...row, ...data }
+            this.#persist();
+        }
+    }
+
+    delete(table, id){
+        const rowIndex = this.#database[table]?.findIndex(row => row.id === id)
+
+        //Verificando se o id existe
+        if(rowIndex > -1){
+            //Deletando a linha do array
+            //splice para remover o item do array, passando o index e a quantidade de itens a serem removidos
+            this.#database[table].splice(rowIndex, 1)
+            this.#persist();
+        }
+    }
 }

@@ -49,4 +49,53 @@ export const routes = [
         .end('{"message": "Task criada com sucesso!!"}');
     },
   },
+  {
+    method: "PUT",
+    path: buildRoutePath("/tasks/:id"),
+    handler: (req, res) => {
+      const { id } = req.params
+      const { title, description } = req.body
+
+      //Verificar se o id existe
+      const task = db.select("tasks", { id })[0]
+
+      if(!task){
+        return res.writeHead(404).end("Task não encontrada!!");
+      }
+
+      let update_at = new Date();
+      let update_at_local = update_at.toLocaleDateString("pt-BR");
+
+      db.update('tasks', id, {
+        title,
+        description,
+        update_at: update_at_local,
+        completed_at: null
+
+      })
+
+      return res.writeHead(204).end(JSON.stringify({ message: "Task atualizada com sucesso!!" }));
+    } 
+  },
+  {
+    method: "DELETE",
+    path: buildRoutePath("/tasks/:id"),
+    handler: (req, res) => {
+
+      const { id } = req.params
+
+      //Verificar se o id existe
+      const task = db.select("tasks", { id })[0]
+
+      if(!task){
+        return res.writeHead(404).end(JSON.stringify({ message: "Task não encontrada!!" }));
+      }
+
+      db.delete('tasks', id)
+
+      return res.writeHead(204).end(JSON.stringify({ message: "Task deletada com sucesso!!" }));
+    } 
+  }
+
+
 ];
